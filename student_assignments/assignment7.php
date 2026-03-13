@@ -14,14 +14,14 @@ require_once __DIR__ . '/../includes/assignment7_helper.php';
  * STUDENTEN-CODE — HIER MAG JE WERKEN
  **********************************************************/
 $featureLabels = [
-        "man"     => "Is het een man?",
+        "man" => "Is het een man?",
         "glasses" => "Draagt hij/zij een bril?",
-        "bald"    => "Is hij/zij kaal?"
+        "bald" => "Is hij/zij kaal?"
 ];
 
 $formFields = [
         'feature' => 'Kenmerk (select)',
-        'answer'  => 'Antwoord (select)',
+        'answer' => 'Antwoord (select)',
     // 'player_name' => 'Naam (input text)' // bonus
 ];
 
@@ -36,14 +36,26 @@ $data = ($mode === 'get') ? $_GET : $_POST;
 
 // Waarden uitlezen uit de gekozen bron
 $feature = $data['feature'] ?? null;
-$answer  = $data['answer'] ?? null;
+$answer = $data['answer'] ?? null;
+
+// hier mijn mooie uitleg:
+// opdracht 1:
+// GET: Ik zie dat de url de output laat zien, wat ik heb ingetypt/aangeklikt in de inputveld/dropdown
+// POST: er stond niks in de url, maar gaf wel de output in html
+
+// opdracht 2:
+// GET: dit zorgt ervoor dat de gebruiker in de url kan zien wat jij gePost heeft (eigenlijk geGet, haha ):)
+// POST: dit stuurt de output in de body, zodat andere het niet kunnen lezen. Dit geldt voor gevoelige informatie
+
+// opdracht 3:
+// onbekend
 /******************** EINDE STUDENTEN-CODE *******************/
 ?>
 <!doctype html>
 <html lang="nl">
 <head>
     <meta charset="utf-8">
-    <title>Opdracht 6A – GET vs POST</title>
+    <title>Opdracht 7A – GET vs POST</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <link rel="stylesheet" href="/project/css/assignment7.css">
@@ -97,7 +109,7 @@ $answer  = $data['answer'] ?? null;
             <label for="answer">Antwoord</label>
             <select id="answer" name="answer" required>
                 <option value="yes" <?= $answer === "yes" ? 'selected' : '' ?>>Ja</option>
-                <option value="no"  <?= $answer === "no"  ? 'selected' : '' ?>>Nee</option>
+                <option value="no" <?= $answer === "no" ? 'selected' : '' ?>>Nee</option>
             </select>
 
             <!-- BONUS: voeg een extra input toe en zie hoe $_GET/$_POST uitbreidt
@@ -125,7 +137,8 @@ $answer  = $data['answer'] ?? null;
         <?php if ($hasSubmitted): ?>
             <p class="result-hint">
                 <span class="result-dot" aria-hidden="true"></span>
-                Lees hier het resultaat: dit is de <?= $mode === 'get' ? '$_GET' : '$_POST' ?> associatieve array na het versturen.
+                Lees hier het resultaat: dit is de <?= $mode === 'get' ? '$_GET' : '$_POST' ?> associatieve array na het
+                versturen.
             </p>
         <?php endif; ?>
 
@@ -148,14 +161,17 @@ $answer  = $data['answer'] ?? null;
         <?php if (!$hasSubmitted): ?>
             <p>Nog niks verstuurd. Gebruik het formulier links.</p>
             <ul>
-                <li><code>name="feature"</code> → <code><?= $mode === 'get' ? '$_GET' : '$_POST' ?>['feature']</code></li>
+                <li><code>name="feature"</code> → <code><?= $mode === 'get' ? '$_GET' : '$_POST' ?>['feature']</code>
+                </li>
                 <li><code>name="answer"</code> → <code><?= $mode === 'get' ? '$_GET' : '$_POST' ?>['answer']</code></li>
             </ul>
         <?php else: ?>
             <h3>2.1 Direct uitlezen</h3>
             <ul>
-                <li><code><?= $mode === 'get' ? '$_GET' : '$_POST' ?>['feature']</code> = <code><?= h((string)($data['feature'] ?? '')) ?></code></li>
-                <li><code><?= $mode === 'get' ? '$_GET' : '$_POST' ?>['answer']</code>  = <code><?= h((string)($data['answer'] ?? '')) ?></code></li>
+                <li><code><?= $mode === 'get' ? '$_GET' : '$_POST' ?>['feature']</code> =
+                    <code><?= h((string)($data['feature'] ?? '')) ?></code></li>
+                <li><code><?= $mode === 'get' ? '$_GET' : '$_POST' ?>['answer']</code> =
+                    <code><?= h((string)($data['answer'] ?? '')) ?></code></li>
             </ul>
 
             <h3>2.2 Van HTML <code>name</code> naar PHP array key</h3>
@@ -202,7 +218,8 @@ $answer  = $data['answer'] ?? null;
         <ol>
             <li>Wissel tussen GET en POST en leg uit wat je ziet veranderen.</li>
             <li>Leg uit waarom GET data in de URL zichtbaar is en POST niet.</li>
-            <li>Bonus: voeg een extra input toe (bijv. <code>name="player_name"</code>) en kijk hoe de array uitbreidt.</li>
+            <li>Bonus: voeg een extra input toe (bijv. <code>name="player_name"</code>) en kijk hoe de array uitbreidt.
+            </li>
         </ol>
     </div>
 </div>
@@ -216,7 +233,7 @@ $answer  = $data['answer'] ?? null;
         const stopGlow = () => playCard.classList.add('played');
 
         ['input', 'change', 'click', 'keydown'].forEach(evt => {
-            form.addEventListener(evt, stopGlow, { once: true });
+            form.addEventListener(evt, stopGlow, {once: true});
         });
     })();
 
@@ -226,7 +243,7 @@ $answer  = $data['answer'] ?? null;
         const postCard = document.getElementById('postCard');
 
         if (didSubmit && postCard) {
-            postCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            postCard.scrollIntoView({behavior: 'smooth', block: 'start'});
 
             const dot = postCard.querySelector('.result-dot');
             if (dot) {

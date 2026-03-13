@@ -1,0 +1,122 @@
+body {
+    background: linear-gradient(135deg, #5dcccc, #4aa8b8, #007da5) fixed;
+
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.c{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.b{
+    border-radius: 10px;
+}
+
+.grid{
+    display: grid;
+    grid-template-rows: 85px 1fr;
+}
+
+.text{
+    font-size: 2rem;
+    color: white;
+}
+
+.main{
+    width: 90%;
+    height: 80vh;
+    background: linear-gradient(135deg, #53b1b1, #51a3b3, #3e9eba);
+    border-radius: 25px;
+    border: 5px solid #038d91;
+    margin-top: 5%;
+}
+
+.card-box{
+    width: 7.5%;
+    height: 110px;
+    float: left;
+    background: linear-gradient(135deg, #ccfeff, #32a4a6);
+    border-radius: 15px;
+    margin-left: 4.45%;
+    margin-top: 2%;
+}
+
+.card-img{
+    width: 60px;
+    height: 95px;
+    border-radius: 15px;
+}
+
+.people-display{
+    width: 70%;
+    height: 95%;
+    background: linear-gradient(135deg, #93dfdf, #007da5);
+    border-radius: 25px;
+    margin-left: 2%;
+    float: left;
+}
+
+.people-display-title{
+    width: 97%;
+    height: 10%;
+    margin: 1.5% auto 0 auto;
+    background: linear-gradient(135deg, #a3ecec, #0e91bf);
+}
+
+.input-display{
+    width: 23.5%;
+    height: 95%;
+    display: grid;
+    grid-template-rows: 70% 1fr;
+    background: linear-gradient(135deg, #a0cfcf, #63a4aa, #007da5);
+    border-radius: 25px;
+    margin-right: 2%;
+    float: right;
+}
+
+.input-box{
+    width: 90%;
+    height: 95%;
+    background: linear-gradient(135deg, #93c3c3, #6ca9ae, #2497ba);
+    margin: 5% auto 0 auto;
+    display: grid;
+    grid-template-rows: 70% 1fr;
+}
+
+.input-bubbles{
+    width: 90%;
+    height: 50px;
+    margin-left: 5%;
+    margin-top: 5%;
+    background: linear-gradient(135deg, #cddcdc, #82cdd7);
+}
+
+select {
+    text-align: center;
+    text-align-last: center;
+}
+
+.input-button{
+    width: 90%;
+    height: 80%;
+    margin-left: 5%;
+    background: linear-gradient(135deg, #cddcdc, #82cdd7);
+}
+
+.result-box{
+    width: 90%;
+    height: 80%;
+    background: linear-gradient(135deg, #cddcdc, #82cdd7, #007da5);
+    margin: 5% auto 0 auto;
+    display: grid;
+    grid-template-rows: 50px 1fr;
+}
+
+.result-box-text {
+    font-size: 1.1rem;
+}
